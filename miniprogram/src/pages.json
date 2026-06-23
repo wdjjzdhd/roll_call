@@ -1,0 +1,18 @@
+{
+  "pages": [
+    { "path": "pages/login/index", "style": { "navigationStyle": "custom" } },
+    { "path": "pages/register/index", "style": { "navigationStyle": "custom" } },
+    { "path": "pages/student/index", "style": { "navigationStyle": "custom" } },
+    { "path": "pages/checkin/create", "style": { "navigationBarTitleText": "提交打卡", "navigationBarBackgroundColor": "#fffdf9", "navigationBarTextStyle": "black" } },
+    { "path": "pages/checkin/history", "style": { "navigationBarTitleText": "打卡记录", "navigationBarBackgroundColor": "#fffdf9", "navigationBarTextStyle": "black" } },
+    { "path": "pages/teacher/index", "style": { "navigationStyle": "custom" } },
+    { "path": "pages/teacher/task-create", "style": { "navigationBarTitleText": "发布打卡任务", "navigationBarBackgroundColor": "#fffdf9", "navigationBarTextStyle": "black" } },
+    { "path": "pages/profile/index", "style": { "navigationBarTitleText": "个人中心", "navigationBarBackgroundColor": "#fffdf9", "navigationBarTextStyle": "black" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "知行 · MindStep",
+    "navigationBarBackgroundColor": "#fffdf9",
+    "backgroundColor": "#f7f4ef"
+  }
+}

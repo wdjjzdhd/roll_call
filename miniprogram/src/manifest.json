@@ -1,0 +1,14 @@
+{
+  "name": "知行 · MindStep",
+  "appid": "__UNI__MINDSTEP",
+  "description": "高校思政实践打卡小程序",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "touristappid",
+    "setting": { "urlCheck": false, "es6": true, "postcss": true, "minified": true },
+    "usingComponents": true
+  },
+  "vueVersion": "3"
+}
