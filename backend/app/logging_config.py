@@ -82,5 +82,12 @@ def setup_logging(log_level: str = "INFO") -> Path:
     for lib in ("sqlalchemy.engine", "uvicorn", "httpx"):
         logging.getLogger(lib).setLevel(logging.WARNING)
 
+    # Uvicorn 的访问日志有独立 handler，会与请求日志中间件重复输出。
+    # 永久关闭该通道；uvicorn.error 仍保留启动信息和真正的错误日志。
+    uvicorn_access = logging.getLogger("uvicorn.access")
+    uvicorn_access.handlers.clear()
+    uvicorn_access.propagate = False
+    uvicorn_access.disabled = True
+
     logging.getLogger("app").setLevel(level)
     return LOG_FILE
