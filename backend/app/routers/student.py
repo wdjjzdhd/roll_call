@@ -5,8 +5,8 @@ from app.database import get_db
 from app.middleware.auth import require_student, get_current_user
 from app.models.user import User
 from app.schemas.task import StudentTaskOut
-from app.schemas.checkin import CheckinCreate, StudentCheckinOut
-from app.schemas.common import PaginatedResponse, MessageResponse
+from app.schemas.checkin import CheckinCreate, CheckinCreateResponse, StudentCheckinOut
+from app.schemas.common import PaginatedResponse
 from app.services.student_service import StudentService
 
 router = APIRouter(tags=["学生端"])
@@ -29,14 +29,14 @@ def get_task(
     return StudentService(db).get_task(task_id, user)
 
 
-@router.post("/checkins", response_model=MessageResponse, status_code=201)
+@router.post("/checkins", response_model=CheckinCreateResponse, status_code=201)
 def create_checkin(
     body: CheckinCreate,
     user: User = Depends(require_student),
     db: Session = Depends(get_db),
 ):
     result = StudentService(db).create_checkin(body.task_id, body.content, user)
-    return MessageResponse(**result)
+    return CheckinCreateResponse(**result)
 
 
 @router.get("/checkins", response_model=PaginatedResponse[StudentCheckinOut])

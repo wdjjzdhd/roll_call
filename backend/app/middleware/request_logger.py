@@ -6,6 +6,8 @@ from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware
 
 logger = logging.getLogger("app.middleware.request")
+IGNORED_PATHS = {"/favicon.ico"}
+IGNORED_PATH_PREFIXES = ("/hybridaction/",)
 SENSITIVE_QUERY_KEYS = {
     "password",
     "confirm_password",
@@ -15,6 +17,11 @@ SENSITIVE_QUERY_KEYS = {
     "authorization",
     "code",
 }
+
+
+def should_log_request(path: str) -> bool:
+    """过滤浏览器插件、开发工具等产生的非业务探测请求。"""
+    return path not in IGNORED_PATHS and not path.startswith(IGNORED_PATH_PREFIXES)
 
 
 def safe_path_with_query(request: Request) -> str:
@@ -31,6 +38,9 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
     """请求日志中间件：记录 method、path、query、status、latency"""
 
     async def dispatch(self, request: Request, call_next):
+        if not should_log_request(request.url.path):
+            return await call_next(request)
+
         method = request.method
         path_with_query = safe_path_with_query(request)
 

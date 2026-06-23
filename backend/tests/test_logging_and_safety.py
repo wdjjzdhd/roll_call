@@ -7,7 +7,7 @@ import pytest
 from fastapi import HTTPException, Request
 
 from app.logging_config import EmojiFormatter
-from app.middleware.request_logger import safe_path_with_query
+from app.middleware.request_logger import safe_path_with_query, should_log_request
 from app.models.user import User
 from app.services.admin_service import AdminService
 from app.time_utils import china_day_utc_bounds
@@ -61,6 +61,12 @@ def test_sensitive_query_values_are_masked():
     assert result == "/api/example?page=1&token=%2A%2A%2A&password=%2A%2A%2A"
     assert "secret" not in result
     assert "123456" not in result
+
+
+def test_non_business_probe_requests_are_not_logged():
+    assert should_log_request("/hybridaction/zybTrackerStatisticsAction") is False
+    assert should_log_request("/favicon.ico") is False
+    assert should_log_request("/api/health") is True
 
 
 def test_china_day_converts_to_utc_bounds():

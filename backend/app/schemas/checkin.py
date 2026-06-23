@@ -16,6 +16,11 @@ class CheckinCreate(BaseModel):
         return trimmed
 
 
+class CheckinCreateResponse(BaseModel):
+    id: int
+    message: str
+
+
 class CheckinOut(BaseModel):
     id: int
     task_id: int

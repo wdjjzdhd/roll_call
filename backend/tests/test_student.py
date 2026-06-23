@@ -112,6 +112,7 @@ class TestCheckin:
         })
         assert resp.status_code == 201
         assert resp.json()["message"] == "打卡成功"
+        assert isinstance(resp.json()["id"], int)
 
         # 第二次提交应被拒绝
         resp = client.post("/api/checkins", headers=headers, json={
